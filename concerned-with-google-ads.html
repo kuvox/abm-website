@@ -148,6 +148,20 @@ html { scroll-padding-top: 96px; }
 .lp-sound:hover { background: rgba(21, 22, 25, 0.95); }
 .lp-sound:focus-visible { outline: 2px solid #ff7a4d; outline-offset: 2px; }
 .lp-sound svg { width: 17px; height: 17px; }
+.lp-toggle {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2;
+  width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(21, 22, 25, 0.82); color: #fff;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.lp-toggle:hover { background: rgba(21, 22, 25, 0.95); transform: scale(1.06); }
+.lp-toggle:focus-visible { outline: 2px solid #ff7a4d; outline-offset: 2px; }
+.lp-toggle svg { width: 22px; height: 22px; }
+.lp-toggle .lp-ic-pause, .lp-toggle.is-playing .lp-ic-play { display: none; }
+.lp-toggle.is-playing .lp-ic-pause { display: inline; }
+.lp-hero h1 { max-width: none; }
 .lp-sound .lp-sound-on, .lp-sound[aria-pressed="true"] .lp-sound-off { display: none; }
 .lp-sound[aria-pressed="true"] .lp-sound-on { display: inline; }
 /* Section headings: one size everywhere */
@@ -276,7 +290,7 @@ html { scroll-padding-top: 96px; }
   <canvas class="grid-trail-canvas" aria-hidden="true"></canvas>
   <div class="container lp-hero-grid">
     <div class="hero-text">
-      <h1>Concerned With Sales?<br>Confused by Ads?</h1>
+      <h1>Concerned With Sales?<br>Confused by Google Ads?</h1>
       <p class="lead">You&rsquo;re not the only one! $1M to $50M revenue shops often miss out on more sales and better ROI metrics because of&hellip;<br>
 <strong class="grad-text">broken tracking, item disapprovals, mis-allocated budget.</strong></p>
       <div class="hero-actions">
@@ -285,10 +299,13 @@ html { scroll-padding-top: 96px; }
       </div>
     </div>
     <div class="lp-hero-video">
-      <video id="lp-hero-vid" poster="images/concerned-with-google-ads-hero-poster.jpg" width="480" height="854" muted loop playsinline preload="none" data-src="videos/concerned-with-google-ads-hero.mp4" aria-label="What happens when we review your Google Ads"></video>
+      <video id="lp-hero-vid" poster="images/concerned-with-google-ads-hero-poster.jpg" width="480" height="854" muted playsinline preload="none" data-src="videos/concerned-with-google-ads-hero.mp4" aria-label="What happens when we review your Google Ads"></video>
       <button type="button" class="lp-sound" id="lp-sound" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="lp-sound-off" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="lp-sound-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span class="lp-sound-label">Watch with sound</span>
+      </button>
+      <button type="button" class="lp-toggle" id="lp-toggle" aria-label="Play video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="lp-ic-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="lp-ic-pause" d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>
       </button>
     </div>
   </div>
@@ -303,15 +320,15 @@ html { scroll-padding-top: 96px; }
     <div class="lp-problems">
       <div class="lp-problem">
         <h3>Incomplete conversion tracking</h3>
-        <p>There&rsquo;s a high chance you&rsquo;re missing conversion data. Google and Apple changes altered how most ad tracking systems work. You&rsquo;re likely missing over 10% of conversions altogether. It&rsquo;s a common problem!</p>
+        <p>Most shops are missing conversion data, reducing ad effectiveness, since Google and Apple changed how tracking systems must work. You&rsquo;re likely missing over 10% of conversions: it&rsquo;s a common problem!</p>
       </div>
       <div class="lp-problem">
         <h3>Missing product data</h3>
-        <p>You auto-exported your product catalog into Google Ads? Then you&rsquo;re missing attributes and optimizations that keep your items approved in ads. This is the most common problem we see. And it&rsquo;s often the hardest to fix.</p>
+        <p>Did you auto-export your product data into Google Merchant Center? Then you&rsquo;re missing attributes and optimizations that keep your shopping ads live. This is a common problem we see and it can be hard to fix!</p>
       </div>
       <div class="lp-problem">
         <h3>Wasted ad spend</h3>
-        <p>You have a keen eye for what your customers are searching for on the internet, right? Check your Search Terms report and find out if those are the searches you&rsquo;re actually paying for. You might be surprised by what you see!</p>
+        <p>Study your Search Terms Reports. You might be surprised by what you see: bad searches that never converted, great searches you never would have thought of, or both!</p>
       </div>
     </div>
   </div>
@@ -695,27 +712,38 @@ html { scroll-padding-top: 96px; }
 </footer>
 
 <script>
-  // Hero video: start loading after the page is ready, play silently on a loop
+  // Hero video: plays once silently, with play/pause and sound buttons
   (function () {
-    var v = document.getElementById('lp-hero-vid'), b = document.getElementById('lp-sound');
+    var v = document.getElementById('lp-hero-vid'), b = document.getElementById('lp-sound'), t = document.getElementById('lp-toggle');
     if (!v) return;
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var userPaused = false;
     function load() { if (!v.src) v.src = v.dataset.src; }
-    function start() { load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function play() { load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function sync() {
+      var on = !v.paused && !v.ended;
+      t.classList.toggle('is-playing', on);
+      t.setAttribute('aria-label', on ? 'Pause video' : 'Play video');
+    }
+    ['play', 'playing', 'pause', 'ended'].forEach(function (e) { v.addEventListener(e, sync); });
     if (!calm) {
-      if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+      if (document.readyState === 'complete') play(); else window.addEventListener('load', play);
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (!v.src) return; if (e.isIntersecting) { if (v.paused) v.play().catch(function () {}); } else if (v.muted) v.pause(); });
+          es.forEach(function (e) {
+            if (!v.src || v.ended || userPaused) return;
+            if (e.isIntersecting) { if (v.paused) play(); } else if (v.muted) v.pause();
+          });
         }, { threshold: 0.2 }).observe(v);
       }
     }
+    t.addEventListener('click', function () {
+      if (v.paused || v.ended) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+    });
     b.addEventListener('click', function () {
       var on = v.muted;
-      load();
       v.muted = !on;
-      if (on) v.currentTime = 0;
-      v.play().catch(function () {});
+      if (on) { v.currentTime = 0; userPaused = false; play(); }
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.querySelector('.lp-sound-label').textContent = on ? 'Mute' : 'Watch with sound';
     });
