@@ -97,7 +97,7 @@
 .lp-next-list { display: grid; gap: 20px; }
 .lp-next-item {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   background: #fff;
   border: 1px solid var(--line);
@@ -201,7 +201,13 @@ html { scroll-padding-top: 96px; }
   .section, .cta-banner { padding-top: 3.25rem; padding-bottom: 3.25rem; }
 }
 /* Reporting vs management */
-.lp-rvm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.lp-rvm-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+.lp-rvm-video { margin: 0; justify-self: center; width: 272px; max-width: 100%; }
+.lp-rvm-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28); }
+.lp-rvm-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.lp-rvm-video figcaption { margin-top: 18px; }
+.lp-rvm-video blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--brand); font-size: 1rem; line-height: 1.5; font-style: italic; color: var(--ink); }
+.lp-rvm { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .lp-rvm-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px; }
 .lp-rvm-card h3 { margin: 0 0 12px; font-size: 1.375rem; line-height: 1.2; color: var(--brand); }
 .lp-rvm-card p { margin: 0 0 14px; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); }
@@ -211,7 +217,7 @@ html { scroll-padding-top: 96px; }
 .lp-rvm-card ol li { font-weight: 600; }
 .lp-rvm-card li::marker { color: var(--brand); font-weight: 700; }
 .lp-rvm-section + .lp-contact { padding-top: 1rem; }
-@media (max-width: 900px) { .lp-rvm { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 900px) { .lp-rvm-grid { grid-template-columns: 1fr; gap: 32px; } .lp-rvm-video { width: 240px; } .lp-rvm { gap: 16px; } }
 </style>
 <script src="scripts/ga4.js" async></script>
 </head>
@@ -356,21 +362,18 @@ html { scroll-padding-top: 96px; }
       </div>
       <div class="lp-next-list">
         <div class="lp-next-item">
-          <span class="lp-next-num" aria-hidden="true">1</span>
           <div>
             <h3>Have a glance at reports</h3>
             <p>Spend 30 minutes reviewing reports in Google Ads. It is common (yet unfortunate!) for shops to spend thousands on low ROI searches, while missing out on good ones!</p>
           </div>
         </div>
         <div class="lp-next-item">
-          <span class="lp-next-num" aria-hidden="true">2</span>
           <div>
             <h3>Check how much of your product feed is approved</h3>
             <p>Shop owners are often dismayed to learn that 10-20% of their items are not even showing in ads. Why? Because they&rsquo;re disapproved in Merchant Center.</p>
           </div>
         </div>
         <div class="lp-next-item">
-          <span class="lp-next-num" aria-hidden="true">3</span>
           <div>
             <h3>Ask &ldquo;did anyone update conversion tracking?&rdquo;</h3>
             <p>Tracking is not as simple as enabling the Google &amp; YouTube sales channel in Shopify. With enhanced tracking, you&rsquo;ll see 10% to 20% more conversions.</p>
@@ -387,6 +390,13 @@ html { scroll-padding-top: 96px; }
     <div class="lp-problems-head pov-intro-text">
       <h2 class="pov-headline">Reporting <strong>versus management.</strong></h2>
     </div>
+    <div class="lp-rvm-grid">
+      <figure class="lp-rvm-video">
+        <div class="lp-rvm-frame">
+          <video id="lp-rvm-vid" poster="images/m1v2-reporting-vs-management-poster.jpg" width="480" height="852" playsinline preload="none" controls data-src="videos/m1v2-reporting-vs-management.mp4" aria-label="Reporting versus management in Google Ads"></video>
+        </div>
+        <figcaption><blockquote>&ldquo;You shouldn&rsquo;t have to become a Google Ads expert to know whether your account is being managed well.&rdquo;</blockquote></figcaption>
+      </figure>
     <div class="lp-rvm">
       <div class="lp-rvm-card">
         <h3>Reporting</h3>
@@ -406,6 +416,7 @@ html { scroll-padding-top: 96px; }
           <li>What&rsquo;s next for growth?</li>
         </ol>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -788,6 +799,18 @@ html { scroll-padding-top: 96px; }
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.querySelector('.lp-sound-label').textContent = on ? 'Mute' : 'Watch with sound';
     });
+  })();
+</script>
+<script>
+  (function () {
+    var v = document.getElementById('lp-rvm-vid');
+    if (!v) return;
+    function load() { if (!v.src) { v.src = v.dataset.src; v.preload = 'metadata'; } }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '300px' });
+      io.observe(v);
+    } else load();
+    v.addEventListener('play', load);
   })();
 </script>
 <script src="scripts/hubspot-form.js" defer></script>
