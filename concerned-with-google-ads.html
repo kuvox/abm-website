@@ -200,6 +200,18 @@ html { scroll-padding-top: 96px; }
   .lp-problems-head.pov-intro-text, .lp-next-intro.pov-intro-text { display: block; }
   .section, .cta-banner { padding-top: 3.25rem; padding-bottom: 3.25rem; }
 }
+/* Reporting vs management */
+.lp-rvm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.lp-rvm-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px; }
+.lp-rvm-card h3 { margin: 0 0 12px; font-size: 1.375rem; line-height: 1.2; color: var(--brand); }
+.lp-rvm-card p { margin: 0 0 14px; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); }
+.lp-rvm-card p.lp-rvm-sub { font-weight: 600; color: var(--ink); }
+.lp-rvm-card ul, .lp-rvm-card ol { margin: 0; padding-left: 1.25rem; display: grid; gap: 8px; }
+.lp-rvm-card li { font-size: 1rem; line-height: 1.55; color: var(--ink); }
+.lp-rvm-card ol li { font-weight: 600; }
+.lp-rvm-card li::marker { color: var(--brand); font-weight: 700; }
+.lp-rvm-section + .lp-contact { padding-top: 1rem; }
+@media (max-width: 900px) { .lp-rvm { grid-template-columns: 1fr; gap: 16px; } }
 </style>
 <script src="scripts/ga4.js" async></script>
 </head>
@@ -364,6 +376,35 @@ html { scroll-padding-top: 96px; }
             <p>Tracking is not as simple as enabling the Google &amp; YouTube sales channel in Shopify. With enhanced tracking, you&rsquo;ll see 10% to 20% more conversions.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REPORTING VS MANAGEMENT ================= -->
+<section class="section lp-rvm-section" id="reporting-vs-management">
+  <div class="container">
+    <div class="lp-problems-head pov-intro-text">
+      <h2 class="pov-headline">Reporting <strong>versus management.</strong></h2>
+    </div>
+    <div class="lp-rvm">
+      <div class="lp-rvm-card">
+        <h3>Reporting</h3>
+        <p>Know your ad KPIs: what you&rsquo;ve spent, what you&rsquo;ve earned, yes. However, you ultimately need to know what these KPIs mean for your business.</p>
+        <ul>
+          <li>Is spend down because the market is down? Search impression share can tell us that.</li>
+          <li>Is a low ROAS a sign of broken ads? Diagnostics reports can tell us that.</li>
+          <li>Are you missing something crucial in ads?</li>
+        </ul>
+      </div>
+      <div class="lp-rvm-card">
+        <h3>Management</h3>
+        <p class="lp-rvm-sub">Questions your Google Ads account manager should be able to answer:</p>
+        <ol>
+          <li>What&rsquo;s working now, and what can scale next?</li>
+          <li>Are 100% of products approved in Google Merchant Center?</li>
+          <li>What&rsquo;s next for growth?</li>
+        </ol>
       </div>
     </div>
   </div>
