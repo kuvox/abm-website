@@ -217,6 +217,12 @@ html { scroll-padding-top: 96px; }
 .lp-rvm-card ol li { font-weight: 600; }
 .lp-rvm-card li::marker { color: var(--brand); font-weight: 700; }
 .lp-rvm-section + .lp-contact { padding-top: 1rem; }
+.lp-rvm-qa { margin: 0 0 14px; }
+.lp-rvm-qa dt { font-weight: 600; color: var(--ink); line-height: 1.5; }
+.lp-rvm-qa dd { margin: 2px 0 10px; color: var(--ink-soft); line-height: 1.5; }
+.lp-rvm-qa dd::before { content: "\2192\00a0"; color: var(--brand); font-weight: 700; }
+.lp-rvm-card ul + .lp-rvm-last { margin-top: 14px; }
+.lp-rvm-card .lp-rvm-last { margin-bottom: 0; font-weight: 600; color: var(--ink); }
 @media (max-width: 900px) { .lp-rvm-grid { grid-template-columns: 1fr; gap: 32px; } .lp-rvm-video { width: 240px; } .lp-rvm { gap: 16px; } }
 </style>
 <script src="scripts/ga4.js" async></script>
@@ -393,28 +399,30 @@ html { scroll-padding-top: 96px; }
     <div class="lp-rvm-grid">
       <figure class="lp-rvm-video">
         <div class="lp-rvm-frame">
-          <video id="lp-rvm-vid" poster="images/m1v2-reporting-vs-management-poster.jpg" width="480" height="852" playsinline preload="none" controls data-src="videos/m1v2-reporting-vs-management.mp4" aria-label="Reporting versus management in Google Ads"></video>
+          <video id="lp-rvm-vid" poster="images/m1v2-reporting-vs-management-poster.jpg" width="480" height="852" muted playsinline preload="none" controls data-src="videos/m1v2-reporting-vs-management.mp4" aria-label="Reporting versus management in Google Ads"></video>
         </div>
         <figcaption><blockquote>&ldquo;You shouldn&rsquo;t have to become a Google Ads expert to know whether your account is being managed well.&rdquo;</blockquote></figcaption>
       </figure>
     <div class="lp-rvm">
       <div class="lp-rvm-card">
         <h3>Reporting</h3>
-        <p>Know your ad KPIs: what you&rsquo;ve spent, what you&rsquo;ve earned, yes. However, you ultimately need to know what these KPIs mean for your business.</p>
-        <ul>
-          <li>Is spend down because the market is down? Search impression share can tell us that.</li>
-          <li>Is a low ROAS a sign of broken ads? Diagnostics reports can tell us that.</li>
-          <li>Are you missing something crucial in ads?</li>
-        </ul>
+        <p>Reporting out key metrics is step #1: that&rsquo;s understanding.</p>
+        <dl class="lp-rvm-qa">
+          <dt>Is our ad spend down because the market is down?</dt>
+          <dd>Search impression share can tell us that.</dd>
+          <dt>Is our low ROAS a sign of broken ads?</dt>
+          <dd>Diagnostics reports can tell us that.</dd>
+        </dl>
+        <p class="lp-rvm-last">But knowing how to act on metrics is step #2: that&rsquo;s management.</p>
       </div>
       <div class="lp-rvm-card">
         <h3>Management</h3>
-        <p class="lp-rvm-sub">Questions your Google Ads account manager should be able to answer:</p>
-        <ol>
-          <li>What&rsquo;s working now, and what can scale next?</li>
-          <li>Are 100% of products approved in Google Merchant Center?</li>
-          <li>What&rsquo;s next for growth?</li>
-        </ol>
+        <p class="lp-rvm-sub">An experienced Google Ads manager can answer questions like:</p>
+        <ul>
+          <li>If search volume is down because the market is down, what&rsquo;s our next step?</li>
+          <li>If ROAS is too low, can we bring it back up without lowering sales volume?</li>
+        </ul>
+        <p class="lp-rvm-last">And make a plan of action, ideally without needing your involvement. A manager acts and lets you know what they did without being prompted to act.</p>
       </div>
     </div>
     </div>
@@ -784,7 +792,7 @@ html { scroll-padding-top: 96px; }
         new IntersectionObserver(function (es) {
           es.forEach(function (e) {
             if (!v.src || v.ended || userPaused) return;
-            if (e.isIntersecting) { if (v.paused) play(); } else if (v.muted) v.pause();
+            if (e.isIntersecting) { if (v.paused) play(); } else if (!v.paused) v.pause();
           });
         }, { threshold: 0.2 }).observe(v);
       }
@@ -802,15 +810,24 @@ html { scroll-padding-top: 96px; }
   })();
 </script>
 <script>
+  // Section video: autoplays muted while on screen, pauses when scrolled away
   (function () {
     var v = document.getElementById('lp-rvm-vid');
     if (!v) return;
-    function load() { if (!v.src) { v.src = v.dataset.src; v.preload = 'metadata'; } }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '300px' });
-      io.observe(v);
-    } else load();
-    v.addEventListener('play', load);
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var auto = false, userPaused = false;
+    function load() { if (!v.src) v.src = v.dataset.src; }
+    v.addEventListener('pause', function () { if (!auto && !v.ended) userPaused = true; auto = false; });
+    v.addEventListener('play', function () { userPaused = false; load(); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          load();
+          if (!calm && !userPaused && !v.ended && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        } else if (!v.paused) { auto = true; v.pause(); }
+      });
+    }, { threshold: 0.35 }).observe(v);
   })();
 </script>
 <script src="scripts/hubspot-form.js" defer></script>
