@@ -200,6 +200,17 @@ html { scroll-padding-top: 96px; }
   .lp-problems-head.pov-intro-text, .lp-next-intro.pov-intro-text { display: block; }
   .section, .cta-banner { padding-top: 3.25rem; padding-bottom: 3.25rem; }
 }
+/* Grow more section */
+.lp-grow-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+.lp-grow-right { display: grid; gap: 20px; justify-items: center; }
+.lp-grow-frame { width: 272px; max-width: 100%; }
+.lp-grow-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
+@media (max-width: 900px) {
+  .lp-grow-grid { grid-template-columns: 1fr; gap: 24px; }
+  .lp-grow-grid .lp-next-intro { display: block; }
+  .lp-grow-frame { width: 240px; }
+  .lp-grow-cards { grid-template-columns: 1fr; }
+}
 /* Reporting vs management */
 .lp-rvm-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
 .lp-rvm-video { margin: 0; justify-self: center; width: 272px; max-width: 100%; }
@@ -429,6 +440,37 @@ html { scroll-padding-top: 96px; }
         <p class="lp-rvm-last">A professional Google Ads manager works proactively to address changes in the search market and changes in demand. The manager then lets you know what they did and why.</p>
       </div>
     </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GROW MORE ================= -->
+<section class="section lp-next-section lp-grow-section" id="grow">
+  <div class="container">
+    <div class="lp-grow-grid">
+      <div class="pov-intro-text lp-next-intro">
+        <h2 class="pov-headline">How your business can grow more <strong>with Google Ads.</strong></h2>
+        <a href="#contact" class="btn btn-gradient">Contact Us</a>
+      </div>
+      <div class="lp-grow-right">
+        <div class="lp-rvm-frame lp-grow-frame">
+          <video id="lp-grow-vid" poster="images/m1v10-grow-with-google-ads-poster.jpg" width="480" height="854" muted playsinline preload="none" controls data-src="videos/m1v10-grow-with-google-ads.mp4" aria-label="How your business can grow more with Google Ads"></video>
+        </div>
+        <div class="lp-grow-cards">
+          <div class="lp-next-item">
+            <div>
+              <h3>Understand your customers&rsquo; searches</h3>
+              <p>Are they searching for items you sell with trade-specific jargon, by part number, by problem.</p>
+            </div>
+          </div>
+          <div class="lp-next-item">
+            <div>
+              <h3>Optimize everything to show up in search</h3>
+              <p>Take trade jargon, part numbers, problem words, everything that your customers are typing into search, and input that into your ads, product data, and keywords.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -817,7 +859,8 @@ html { scroll-padding-top: 96px; }
 <script>
   // Section video: autoplays muted while on screen, pauses when scrolled away
   (function () {
-    var v = document.getElementById('lp-rvm-vid');
+    ['lp-rvm-vid', 'lp-grow-vid'].forEach(function (id) {
+    var v = document.getElementById(id);
     if (!v) return;
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var auto = false, userPaused = false;
@@ -833,6 +876,7 @@ html { scroll-padding-top: 96px; }
         } else if (!v.paused) { auto = true; v.pause(); }
       });
     }, { threshold: 0.35 }).observe(v);
+    });
   })();
 </script>
 <script src="scripts/hubspot-form.js" defer></script>
