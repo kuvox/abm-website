@@ -223,6 +223,9 @@ html { scroll-padding-top: 96px; }
 .lp-rvm-qa dd::before { content: "\2192\00a0"; color: var(--brand); font-weight: 700; }
 .lp-rvm-card ul + .lp-rvm-last { margin-top: 14px; }
 .lp-rvm-card .lp-rvm-last { margin-bottom: 0; font-weight: 600; color: var(--ink); }
+.lp-rvm-card h3 { margin-bottom: 16px; }
+.lp-rvm-card .lp-rvm-plain, .lp-rvm-card .lp-rvm-plain li { font-weight: 400; }
+.lp-rvm-card p.lp-rvm-plain { color: var(--ink-soft); }
 @media (max-width: 900px) { .lp-rvm-grid { grid-template-columns: 1fr; gap: 32px; } .lp-rvm-video { width: 240px; } .lp-rvm { gap: 16px; } }
 </style>
 <script src="scripts/ga4.js" async></script>
@@ -405,8 +408,7 @@ html { scroll-padding-top: 96px; }
       </figure>
     <div class="lp-rvm">
       <div class="lp-rvm-card">
-        <h3>Reporting</h3>
-        <p>Reporting out key metrics is step #1: that&rsquo;s understanding.</p>
+        <h3>Reporting key metrics is step #1: that&rsquo;s understanding things like&hellip;</h3>
         <dl class="lp-rvm-qa">
           <dt>Is our ad spend down because the market is down?</dt>
           <dd>Search impression share can tell us that.</dd>
@@ -416,13 +418,12 @@ html { scroll-padding-top: 96px; }
         <p class="lp-rvm-last">But knowing how to act on metrics is step #2: that&rsquo;s management.</p>
       </div>
       <div class="lp-rvm-card">
-        <h3>Management</h3>
-        <p class="lp-rvm-sub">An experienced Google Ads manager can answer questions like:</p>
-        <ul>
+        <h3>Management means answering questions like&hellip;</h3>
+        <ul class="lp-rvm-plain">
           <li>If search volume is down because the market is down, what&rsquo;s our next step?</li>
           <li>If ROAS is too low, can we bring it back up without lowering sales volume?</li>
         </ul>
-        <p class="lp-rvm-last">And make a plan of action, ideally without needing your involvement. A manager acts and lets you know what they did without being prompted to act.</p>
+        <p class="lp-rvm-last lp-rvm-plain">And make a plan of action, ideally without needing your involvement. A manager acts and lets you know what they did without being prompted to act.</p>
       </div>
     </div>
     </div>
