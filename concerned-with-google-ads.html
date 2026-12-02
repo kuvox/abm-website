@@ -223,6 +223,23 @@ html { scroll-padding-top: 96px; }
   .lp-grow-grid { grid-template-columns: 1fr; gap: 24px; }
   .lp-grow-grid .lp-next-intro { display: block; }
 }
+/* Our process */
+.lp-process2-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+.lp-process2-frame { width: 272px; max-width: 100%; justify-self: center; }
+.lp-process2-body h2.pov-headline { margin: 0 0 14px; }
+.lp-process2-intro { margin: 0 0 22px; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-soft); }
+.lp-process-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lp-process-step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 20px; }
+.lp-process-step h3 { margin: 0 0 10px; font-size: 1.125rem; line-height: 1.3; color: var(--brand); }
+.lp-process-step ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; }
+.lp-process-step li { font-size: .9375rem; line-height: 1.5; color: var(--ink-soft); }
+.lp-process-step li::marker { color: var(--brand); }
+@media (max-width: 1100px) { .lp-process-steps { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .lp-process2-grid { grid-template-columns: 1fr; gap: 28px; }
+  .lp-process2-frame { width: 240px; }
+  .lp-process2-body .pov-intro-text { display: block; }
+}
 /* Reporting vs management */
 .lp-rvm-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
 .lp-rvm-video { margin: 0; justify-self: center; width: 272px; max-width: 100%; }
@@ -587,6 +604,49 @@ html { scroll-padding-top: 96px; }
   </div>
 </section>
 
+<!-- ================= OUR PROCESS ================= -->
+<section class="section lp-next-section lp-process-section" id="process">
+  <div class="container">
+    <div class="lp-process2-grid">
+      <div class="lp-rvm-frame lp-process2-frame">
+        <video id="lp-process-vid" poster="images/m1v10-grow-with-google-ads-poster.jpg" width="480" height="854" muted playsinline preload="none" controls data-src="videos/m1v10-grow-with-google-ads.mp4" aria-label="Our process for growing sales with Google Ads"></video>
+      </div>
+      <div class="lp-process2-body">
+        <div class="pov-intro-text">
+          <h2 class="pov-headline">Our <strong>process.</strong></h2>
+        </div>
+        <p class="lp-process2-intro">Research, Implement, Repeat (RIR). Simply put, that&rsquo;s what we do. Testing ads, optimizing product and conversion data, regularly reviewing and improving everything: there&rsquo;s a lot to it. But you won&rsquo;t have to worry about it when you work with us. We handle the strategy and the details. You get more cash flow and time to grow your business.</p>
+        <div class="lp-process-steps">
+          <div class="lp-process-step">
+            <h3>1. Research</h3>
+            <ul>
+              <li>Set goals based on margins, COGS, etc.</li>
+              <li>Find missing, over- and under-spending keyword themes</li>
+              <li>Learn where customers discover and shop for you</li>
+              <li>Plan earned and owned media (a full marketing plan)</li>
+            </ul>
+          </div>
+          <div class="lp-process-step">
+            <h3>2. Implement &amp; Measure</h3>
+            <ul>
+              <li>Item, keyword, and ad performance</li>
+              <li>Overall sales and spend</li>
+              <li>Identify top sales drivers</li>
+            </ul>
+          </div>
+          <div class="lp-process-step">
+            <h3>3. Repeat</h3>
+            <ul>
+              <li>Increase winning keywords, ad concepts, and campaigns</li>
+              <li>Replicate wins in new channels</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CONTACT FORM ================= -->
 <section class="section contact-section lp-contact" id="contact">
   <div class="container split contact-split" style="align-items:start;">
@@ -890,7 +950,7 @@ html { scroll-padding-top: 96px; }
 <script>
   // Section video: autoplays muted while on screen, pauses when scrolled away
   (function () {
-    ['lp-rvm-vid'].forEach(function (id) {
+    ['lp-rvm-vid', 'lp-process-vid'].forEach(function (id) {
     var v = document.getElementById(id);
     if (!v) return;
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
