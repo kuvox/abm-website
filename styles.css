@@ -1185,7 +1185,7 @@ a.stat-card:hover .abm-link-icon { transform: translateX(3px); }
 .hero--dark .hero-arrow-link { color: #fff; }
 .hero--dark .hero-arrow-link:hover { color: var(--brand); }
 
-/* Interactive grid trail (hero, CTA banners, etc.) */
+/* Dark hero and CTA banner layering */
 .grid-trail {
   position: relative;
   overflow: hidden;
@@ -1193,22 +1193,9 @@ a.stat-card:hover .abm-link-icon { transform: translateX(3px); }
 .hero--dark.grid-trail::after {
   z-index: 0;
 }
-.grid-trail-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
 .grid-trail > .container {
   position: relative;
   z-index: 2;
-}
-@media (prefers-reduced-motion: reduce) {
-  .grid-trail-canvas {
-    display: none;
-  }
 }
 
 /* ---------- Stats ---------- */

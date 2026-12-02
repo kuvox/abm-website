@@ -74,7 +74,6 @@ def work_with_us_section(rel: str = "") -> str:
 
 def take_the_next_step_section(rel: str = "") -> str:
     return f"""<section class="cta-banner cta-banner--dark grid-trail">
-  <canvas class="grid-trail-canvas" aria-hidden="true"></canvas>
   <div class="container">
     <h2>Take the Next Step</h2>
     <p>We're ready to discuss your business and how we can help you grow it. Please fill out a contact form so we can begin the conversation.</p>
@@ -498,7 +497,6 @@ def render_case_study(cs: dict) -> str:
 {take_the_next_step_section(rel)}
 
 {footer(rel)}
-<script src="{rel}scripts/hero-grid-interactive.js" defer></script>
 <script src="{rel}scripts/site-nav.js" defer></script>
 {preview_gate_script}</body>
 </html>
