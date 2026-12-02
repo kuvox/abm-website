@@ -62,7 +62,12 @@
   margin-bottom: 56px;
 }
 .lp-contact { background: #fff; }
-.lp-contact .contact-split { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 56px; }
+.lp-contact .contact-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.235fr); gap: 56px; }
+.lp-contact .contact-partner-badges { flex-wrap: nowrap; gap: 20px; margin-top: 24px; }
+.lp-contact .contact-partner-badges img { height: 72px; }
+.lp-contact-caption { margin: 0 0 12px; font-size: .95rem; line-height: 1.5; font-style: italic; color: var(--ink-soft); }
+.lp-contact-caption a { color: var(--brand); font-weight: 600; }
+.lp-contact .yt-channel-chip { margin: 0; }
 .lp-contact form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
 .lp-contact form .form-row-split,
 .lp-contact form .form-row:has(textarea),
@@ -231,7 +236,7 @@ html { scroll-padding-top: 96px; }
 .lp-process-divider { border: 0; border-top: 1px solid var(--line); margin: 24px 0 0; }
 .lp-process-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 24px; }
 .lp-process-yt { margin-top: 28px; }
-.lp-contact-photo { display: block; width: 100%; max-width: 360px; height: auto; margin: 22px 0 6px; border-radius: var(--radius-lg); }
+.lp-contact-photo { display: block; width: 100%; max-width: 360px; height: auto; margin: 22px 0 10px; border-radius: var(--radius-lg); }
 .lp-process-step h3 { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand); }
 .lp-process-step p { margin: 0 0 6px; font-size: .9688rem; line-height: 1.5; color: var(--ink-soft); }
 .lp-process-step p:last-child { margin-bottom: 0; }
@@ -658,6 +663,14 @@ html { scroll-padding-top: 96px; }
       <p class="lead">We're here to help you grow your business. Contact us today.</p>
       <p class="lead" style="margin-top:0;">Austin has been helping small to large size businesses in the USA, Canada, United Kingdom and Australia for the past 10 years to grow their revenue profitably. Our team is on board to help you beat your next sales goal.</p>
       <img src="images/austin-becker-portrait-3.jpg" alt="Austin Becker, Founder" class="lp-contact-photo" width="2500" height="1668" loading="lazy">
+      <p class="lp-contact-caption">Founder, Austin Becker, runs our YouTube channel (<a href="https://www.youtube.com/@ppcforeveryone" target="_blank" rel="noopener">PPC for Everyone</a>).</p>
+      <a class="yt-channel-chip yt-channel-chip--light" href="https://www.youtube.com/@ppcforeveryone" target="_blank" rel="noopener" aria-label="PPC for Everyone on YouTube">
+        <img src="images/website-logos/ppcforeveryone-logo-icon-mint.png" alt="" width="40" height="40" loading="lazy">
+        <span class="yt-channel-chip__text">
+          <strong>PPC for Everyone</strong>
+          <span>@ppcforeveryone &middot; 47,600+ subscribers</span>
+        </span>
+      </a>
       <div class="contact-partner-badges">
         <a href="https://www.google.com/partners/agency?id=2938602801" target="_blank" rel="noopener" aria-label="Google Partner profile">
           <img src="images/Partner-RGB-1.png" alt="Google Partner">
