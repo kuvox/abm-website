@@ -222,19 +222,9 @@ html { scroll-padding-top: 96px; }
 .lp-flow-intro p { margin: 0 0 10px; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-soft); }
 .lp-flow-intro p.lp-flow-lead { margin: 0; font-weight: 600; color: var(--ink); }
 .lp-flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.lp-flow { list-style: none; margin: 0; padding: 24px 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
-.lp-flow li { position: relative; padding: 0 0 22px 30px; }
-.lp-flow li:last-child { padding-bottom: 0; }
-.lp-flow li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--dot); }
-.lp-flow li::after { content: ""; position: absolute; left: 7px; top: 24px; bottom: 0; width: 2px; background: var(--line); }
-.lp-flow li:last-child::after { display: none; }
-.lp-flow-tag { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; font-size: .8125rem; font-weight: 700; line-height: 1.4; background: var(--tag-bg); color: var(--tag-ink); }
-.lp-flow p { margin: 0; font-size: .9688rem; line-height: 1.55; color: var(--ink-soft); }
-.lp-flow-problem { --dot: var(--brand); --tag-bg: var(--brand-tint); --tag-ink: var(--brand-dark); }
-.lp-flow-problem p { font-size: 1.3rem; font-weight: 700; line-height: 1.2; color: var(--ink); }
-.lp-flow-reason { --dot: #9a9ba0; --tag-bg: #eeeef0; --tag-ink: #4b4c4e; }
-.lp-flow-solution { --dot: #1f8a5b; --tag-bg: #e3f4ec; --tag-ink: #14663f; }
-.lp-flow-solution p { color: var(--ink); }
+.lp-flow { list-style: none; margin: 0; padding: 24px 22px; display: grid; gap: 12px; align-content: start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.lp-flow li { font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
+.lp-flow li strong { font-weight: 700; color: var(--ink); }
 @media (max-width: 520px) { .lp-flows { grid-template-columns: 1fr; } }
 .lp-rvm-section + .lp-contact { padding-top: 1rem; }
 @media (max-width: 900px) { .lp-rvm-grid { grid-template-columns: 1fr; gap: 32px; } .lp-rvm-video { width: 240px; } .lp-rvm { gap: 16px; } }
@@ -423,14 +413,14 @@ html { scroll-padding-top: 96px; }
       </div>
       <div class="lp-flows">
         <ol class="lp-flow">
-          <li class="lp-flow-problem"><span class="lp-flow-tag">Problem</span><p>Sales are down</p></li>
-          <li class="lp-flow-reason"><span class="lp-flow-tag">Reason</span><p>Search impression share and competitor reports show that search volume is down because the market is down.</p></li>
-          <li class="lp-flow-solution"><span class="lp-flow-tag">Solution</span><p>We&rsquo;ll conserve budget and reach upcoming customers via YouTube, Gmail, and Discover. When the market is back up, we&rsquo;ll capture more market share.</p></li>
+          <li><strong>Problem:</strong> Sales are down</li>
+          <li><strong>Reason:</strong> Search impression share and competitor reports show that search volume is down because the market is down.</li>
+          <li><strong>Solution:</strong> We&rsquo;ll conserve budget and reach upcoming customers via YouTube, Gmail, and Discover. When the market is back up, we&rsquo;ll capture more market share.</li>
         </ol>
         <ol class="lp-flow">
-          <li class="lp-flow-problem"><span class="lp-flow-tag">Problem</span><p>ROAS is down</p></li>
-          <li class="lp-flow-reason"><span class="lp-flow-tag">Reason</span><p>Diagnostics reports show that ad and product disapprovals reduced search impressions on top products.</p></li>
-          <li class="lp-flow-solution"><span class="lp-flow-tag">Solution</span><p>We&rsquo;ll fix ads, update product data, and systematize data reviews to avoid future disapprovals.</p></li>
+          <li><strong>Problem:</strong> ROAS is down</li>
+          <li><strong>Reason:</strong> Diagnostics reports show that ad and product disapprovals reduced search impressions on top products.</li>
+          <li><strong>Solution:</strong> We&rsquo;ll fix ads, update product data, and systematize data reviews to avoid future disapprovals.</li>
         </ol>
       </div>
     </div>
