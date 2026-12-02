@@ -202,14 +202,26 @@ html { scroll-padding-top: 96px; }
 }
 /* Grow more section */
 .lp-grow-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
-.lp-grow-right { display: grid; gap: 20px; justify-items: center; }
-.lp-grow-frame { width: 272px; max-width: 100%; }
-.lp-grow-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
+.lp-grow-cards { display: grid; gap: 14px; }
+.lp-gflip { perspective: 1200px; cursor: pointer; outline: none; }
+.lp-gflip-inner { display: grid; transition: transform .6s cubic-bezier(.4,0,.2,1); transform-style: preserve-3d; }
+.lp-gflip.flipped .lp-gflip-inner { transform: rotateY(180deg); }
+.lp-gflip-face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: var(--radius-lg); padding: 22px 24px; }
+.lp-gflip-front { background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); transition: box-shadow .15s ease; }
+.lp-gflip:hover .lp-gflip-front { box-shadow: 0 10px 24px rgba(52, 53, 54, 0.10); }
+.lp-gflip:focus-visible .lp-gflip-face { outline: 3px solid rgba(232, 79, 59, 0.45); outline-offset: 2px; }
+.lp-gflip-front h3 { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.3; color: var(--ink); }
+.lp-gflip-front p { margin: 0 0 10px; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); }
+.lp-gflip-hint { font-size: .875rem; font-weight: 700; color: var(--brand); }
+.lp-gflip-back { transform: rotateY(180deg); background: var(--brand); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.lp-gflip-site { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+.lp-gflip-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--brand-dark); font-weight: 700; font-size: .95rem; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.lp-gflip-btn:hover { color: var(--brand-dark); text-decoration: none; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.18); }
+.lp-gflip:not(.flipped) .lp-gflip-back, .lp-gflip.flipped .lp-gflip-front { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .lp-gflip-inner { transition: none; } }
 @media (max-width: 900px) {
   .lp-grow-grid { grid-template-columns: 1fr; gap: 24px; }
   .lp-grow-grid .lp-next-intro { display: block; }
-  .lp-grow-frame { width: 240px; }
-  .lp-grow-cards { grid-template-columns: 1fr; }
 }
 /* Reporting vs management */
 .lp-rvm-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
@@ -451,21 +463,43 @@ html { scroll-padding-top: 96px; }
         <h2 class="pov-headline">How your business can grow more <strong>with Google Ads.</strong></h2>
         <a href="#contact" class="btn btn-gradient">Contact Us</a>
       </div>
-      <div class="lp-grow-right">
-        <div class="lp-rvm-frame lp-grow-frame">
-          <video id="lp-grow-vid" poster="images/m1v10-grow-with-google-ads-poster.jpg" width="480" height="854" muted playsinline preload="none" controls data-src="videos/m1v10-grow-with-google-ads.mp4" aria-label="How your business can grow more with Google Ads"></video>
-        </div>
-        <div class="lp-grow-cards">
-          <div class="lp-next-item">
-            <div>
-              <h3>Understand your customers&rsquo; searches</h3>
-              <p>Are they searching for items you sell with trade-specific jargon, by part number, by problem.</p>
+      <div class="lp-grow-cards">
+        <div class="lp-gflip" role="button" tabindex="0" aria-pressed="false" aria-label="Don't skip the basics: show example">
+          <div class="lp-gflip-inner">
+            <div class="lp-gflip-face lp-gflip-front">
+              <h3>Don&rsquo;t skip the basics</h3>
+              <p>I (Austin) am regularly surprised by how many essential attributes haven&rsquo;t been filled out in Merchant Center when I audit accounts. See the other side of this card for an example of how filling out all product data attributes can grow a business&rsquo;s sales.</p>
+              <span class="lp-gflip-hint">See an example &rsaquo;</span>
+            </div>
+            <div class="lp-gflip-face lp-gflip-back" aria-hidden="true">
+              <p class="lp-gflip-site">tallslimtees.com</p>
+              <a href="/case-studies/tallslim-tees" class="lp-gflip-btn" tabindex="-1">Read the case study</a>
             </div>
           </div>
-          <div class="lp-next-item">
-            <div>
+        </div>
+        <div class="lp-gflip" role="button" tabindex="0" aria-pressed="false" aria-label="Learn what convinces customers to buy: show example">
+          <div class="lp-gflip-inner">
+            <div class="lp-gflip-face lp-gflip-front">
+              <h3>Learn what convinces customers to buy</h3>
+              <p>Are they searching for items you sell with trade-specific jargon, by part number, by problem.</p>
+              <span class="lp-gflip-hint">See an example &rsaquo;</span>
+            </div>
+            <div class="lp-gflip-face lp-gflip-back" aria-hidden="true">
+              <p class="lp-gflip-site">kingsleynorth.com</p>
+              <a href="/case-studies/kingsley-north" class="lp-gflip-btn" tabindex="-1">Read the case study</a>
+            </div>
+          </div>
+        </div>
+        <div class="lp-gflip" role="button" tabindex="0" aria-pressed="false" aria-label="Optimize everything to show up in search: show example">
+          <div class="lp-gflip-inner">
+            <div class="lp-gflip-face lp-gflip-front">
               <h3>Optimize everything to show up in search</h3>
               <p>Take trade jargon, part numbers, problem words, everything that your customers are typing into search, and input that into your ads, product data, and keywords.</p>
+              <span class="lp-gflip-hint">See an example &rsaquo;</span>
+            </div>
+            <div class="lp-gflip-face lp-gflip-back" aria-hidden="true">
+              <p class="lp-gflip-site">hosewarehouse.com</p>
+              <a href="/case-studies/hose-warehouse-beltsmart" class="lp-gflip-btn" tabindex="-1">Read the case study</a>
             </div>
           </div>
         </div>
@@ -857,7 +891,7 @@ html { scroll-padding-top: 96px; }
 <script>
   // Section video: autoplays muted while on screen, pauses when scrolled away
   (function () {
-    ['lp-rvm-vid', 'lp-grow-vid'].forEach(function (id) {
+    ['lp-rvm-vid'].forEach(function (id) {
     var v = document.getElementById(id);
     if (!v) return;
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -876,6 +910,23 @@ html { scroll-padding-top: 96px; }
     }, { threshold: 0.35 }).observe(v);
     });
   })();
+</script>
+<script>
+  // Grow section flip cards: click flips; on the back, only the button navigates
+  document.querySelectorAll('.lp-gflip').forEach(function (c) {
+    var btn = c.querySelector('.lp-gflip-btn'), back = c.querySelector('.lp-gflip-back');
+    function set(on) {
+      c.classList.toggle('flipped', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      back.setAttribute('aria-hidden', on ? 'false' : 'true');
+      btn.tabIndex = on ? 0 : -1;
+    }
+    c.addEventListener('click', function (e) { if (!e.target.closest('.lp-gflip-btn')) set(!c.classList.contains('flipped')); });
+    c.addEventListener('keydown', function (e) {
+      if (e.target !== c) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!c.classList.contains('flipped')); }
+    });
+  });
 </script>
 <script src="scripts/hubspot-form.js" defer></script>
 <script src="scripts/client-logos-autoscroll.js" defer></script>
