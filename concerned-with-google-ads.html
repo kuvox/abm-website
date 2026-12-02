@@ -222,8 +222,14 @@ html { scroll-padding-top: 96px; }
 .lp-flow-intro p { margin: 0 0 10px; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-soft); }
 .lp-flow-intro p.lp-flow-lead { margin: 0; font-weight: 600; color: var(--ink); }
 .lp-flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.lp-flow { list-style: none; margin: 0; padding: 24px 22px; display: grid; gap: 12px; align-content: start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
-.lp-flow li { font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
+.lp-flow { list-style: none; margin: 0; padding: 24px 22px; align-content: start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.lp-flow li { position: relative; padding: 0 0 16px 28px; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
+.lp-flow li:last-child { padding-bottom: 0; }
+.lp-flow li::before { content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #9a9ba0; }
+.lp-flow li:first-child::before { background: var(--brand); }
+.lp-flow li:last-child::before { background: #1f8a5b; }
+.lp-flow li::after { content: ""; position: absolute; left: 6px; top: 23px; bottom: -1px; width: 2px; background: var(--line); }
+.lp-flow li:last-child::after { display: none; }
 .lp-flow li strong { font-weight: 700; color: var(--ink); }
 @media (max-width: 520px) { .lp-flows { grid-template-columns: 1fr; } }
 .lp-rvm-section + .lp-contact { padding-top: 1rem; }
