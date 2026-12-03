@@ -296,6 +296,16 @@ html { scroll-padding-top: 96px; }
 .lp-calendly { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
 @media (max-width: 900px) { .lp-proof-grid { grid-template-columns: 1fr; gap: 22px; } .lp-proof { padding: 2rem 0; } }
 .lp-hero-sub strong { font-weight: 800; }
+/* What we check: scrollable card list on desktop */
+.lp-next-final { background: var(--brand); border-color: var(--brand); }
+.lp-next-final h3, .lp-next-final p { color: #fff; }
+@media (min-width: 901px) {
+  .lp-check-scroll { position: relative; }
+  .lp-check-scroll .lp-next-list { max-height: 470px; overflow-y: auto; padding: 4px 14px 4px 4px; scrollbar-width: thin; scrollbar-color: #c9cacd transparent; outline: none; }
+  .lp-check-scroll .lp-next-list:focus-visible { box-shadow: 0 0 0 2px rgba(232, 79, 59, 0.4); border-radius: var(--radius-lg); }
+  .lp-check-scroll::after { content: ""; position: absolute; left: 0; right: 14px; bottom: 0; height: 64px; pointer-events: none; background: linear-gradient(to bottom, rgba(247, 247, 248, 0), var(--bg-soft)); transition: opacity .2s; }
+  .lp-check-scroll.at-end::after { opacity: 0; }
+}
 </style>
 <script src="scripts/ga4.js" async></script>
 </head>
@@ -446,15 +456,15 @@ html { scroll-padding-top: 96px; }
   </div>
 </section>
 
-<!-- ================= WHERE WE LOOK ================= -->
+<!-- ================= WHAT WE CHECK ================= -->
 <section class="section lp-next-section" id="what-to-do">
   <div class="container">
     <div class="lp-next-grid">
       <div class="pov-intro-text lp-next-intro">
-        <h2 class="pov-headline">Your ads need attention. Attention takes time. <strong>Here&rsquo;s where we look.</strong></h2>
+        <h2 class="pov-headline">Your ads need attention. <strong>Here&rsquo;s what we check.</strong></h2>
         <a href="#contact" class="btn btn-gradient">Book a Call</a>
       </div>
-      <div class="lp-next-list">
+      <div class="lp-check-scroll"><div class="lp-next-list" id="lp-check-list" tabindex="0" role="region" aria-label="What we check">
         <div class="lp-next-item">
           <div>
             <h3>Search Terms reports</h3>
@@ -473,7 +483,43 @@ html { scroll-padding-top: 96px; }
             <p>We audit your conversion data. Tracking is not as simple as enabling the Google &amp; YouTube sales channel in Shopify. With enhanced tracking, you&rsquo;ll see 10% to 20% more conversions.</p>
           </div>
         </div>
-      </div>
+        <div class="lp-next-item">
+          <div>
+            <h3>Budgets and pacing</h3>
+            <p>We check that spend is within 5% of your monthly budget. When a campaign is limited by budget and beating its target, we tell you so you can decide whether to scale.</p>
+          </div>
+        </div>
+        <div class="lp-next-item">
+          <div>
+            <h3>Where your ads show</h3>
+            <p>We check that your ads aren&rsquo;t appearing on click farm (made-for-ads) websites or in locations you never meant to target.</p>
+          </div>
+        </div>
+        <div class="lp-next-item">
+          <div>
+            <h3>Ad copy and creative</h3>
+            <p>We check for disapproved ads, then make sure ad copy matches the searches that trigger it, the landing page, and your offer.</p>
+          </div>
+        </div>
+        <div class="lp-next-item">
+          <div>
+            <h3>Brand vs. non-brand searches</h3>
+            <p>We keep brand searches in their own campaigns. Brand ROAS is usually very high, and mixing it in hides how non-brand is really performing.</p>
+          </div>
+        </div>
+        <div class="lp-next-item">
+          <div>
+            <h3>Networks and Performance Max</h3>
+            <p>We review extra networks like Search Partners and Display, and check channel performance inside Performance Max.</p>
+          </div>
+        </div>
+        <div class="lp-next-item lp-next-final">
+          <div>
+            <h3>We&rsquo;re not done here.</h3>
+            <p>There&rsquo;s still more left for us to research, test, and implement to grow your business.</p>
+          </div>
+        </div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -995,6 +1041,15 @@ html { scroll-padding-top: 96px; }
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!c.classList.contains('flipped')); }
     });
   });
+</script>
+<script>
+  // "What we check" list: hide the bottom fade once scrolled to the end
+  (function () {
+    var l = document.getElementById('lp-check-list');
+    if (!l) return;
+    function upd() { l.parentNode.classList.toggle('at-end', l.scrollTop + l.clientHeight >= l.scrollHeight - 4); }
+    l.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  })();
 </script>
 <!-- Calendly: one script powers the inline scheduler and the floating badge -->
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
