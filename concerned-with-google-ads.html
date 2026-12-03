@@ -301,11 +301,12 @@ html { scroll-padding-top: 96px; }
 .lp-next-final h3, .lp-next-final p { color: #fff; }
 @media (min-width: 901px) {
   .lp-check-scroll { position: relative; }
-  .lp-check-scroll .lp-next-list { max-height: 470px; overflow-y: auto; padding: 4px 14px 4px 4px; scrollbar-width: thin; scrollbar-color: #c9cacd transparent; outline: none; }
+  .lp-check-scroll .lp-next-list { max-height: 440px; overflow-y: auto; padding: 4px 14px 4px 4px; scrollbar-width: thin; scrollbar-color: #c9cacd transparent; outline: none; }
   .lp-check-scroll .lp-next-list:focus-visible { box-shadow: 0 0 0 2px rgba(232, 79, 59, 0.4); border-radius: var(--radius-lg); }
-  .lp-check-scroll::after { content: ""; position: absolute; left: 0; right: 14px; bottom: 0; height: 64px; pointer-events: none; background: linear-gradient(to bottom, rgba(247, 247, 248, 0), var(--bg-soft)); transition: opacity .2s; }
+  .lp-check-scroll::after { content: ""; position: absolute; left: 0; right: 14px; bottom: 0; height: 40px; pointer-events: none; background: linear-gradient(to bottom, rgba(247, 247, 248, 0), var(--bg-soft)); transition: opacity .2s; }
   .lp-check-scroll.at-end::after { opacity: 0; }
 }
+@media (max-width: 900px) { #lp-check-list > .lp-next-item:nth-child(n+4) { display: none; } }
 </style>
 <script src="scripts/ga4.js" async></script>
 </head>
@@ -486,31 +487,31 @@ html { scroll-padding-top: 96px; }
         <div class="lp-next-item">
           <div>
             <h3>Budgets and pacing</h3>
-            <p>We check that spend is within 5% of your monthly budget. When a campaign is limited by budget and beating its target, we tell you so you can decide whether to scale.</p>
+            <p>We keep your ad spend on budget. When we reach or beat your ROAS goals, we&rsquo;ll suggest a budget increase and let you decide whether it&rsquo;s time to invest more.</p>
           </div>
         </div>
         <div class="lp-next-item">
           <div>
             <h3>Where your ads show</h3>
-            <p>We check that your ads aren&rsquo;t appearing on click farm (made-for-ads) websites or in locations you never meant to target.</p>
+            <p>We make sure your ads aren&rsquo;t appearing on click farm (made-for-ads) websites, in locations you don&rsquo;t mean to target, or on searches that don&rsquo;t make sense for your business.</p>
           </div>
         </div>
         <div class="lp-next-item">
           <div>
             <h3>Ad copy and creative</h3>
-            <p>We check for disapproved ads, then make sure ad copy matches the searches that trigger it, the landing page, and your offer.</p>
+            <p>We keep your ads and product data approved. Our product approval goal is 99% or more all month, and our team monitors and acts on disapprovals daily.</p>
           </div>
         </div>
         <div class="lp-next-item">
           <div>
             <h3>Brand vs. non-brand searches</h3>
-            <p>We keep brand searches in their own campaigns. Brand ROAS is usually very high, and mixing it in hides how non-brand is really performing.</p>
+            <p>We keep searches your brand already owns organically (like your brand name) separate from other searches. That gives a clearer picture of your actual return on ad spend.</p>
           </div>
         </div>
         <div class="lp-next-item">
           <div>
             <h3>Networks and Performance Max</h3>
-            <p>We review extra networks like Search Partners and Display, and check channel performance inside Performance Max.</p>
+            <p>We monitor how each network (Search Partners, Display, Gmail, YouTube, and more) performs against your ROAS targets, so all of your budget is used efficiently.</p>
           </div>
         </div>
         <div class="lp-next-item lp-next-final">
@@ -1047,8 +1048,19 @@ html { scroll-padding-top: 96px; }
   (function () {
     var l = document.getElementById('lp-check-list');
     if (!l) return;
+    var mq = window.matchMedia('(min-width: 901px)');
+    // Show the first three cards plus a small peek of the fourth
+    function size() {
+      var k = l.children[3];
+      if (!mq.matches || !k) { l.style.maxHeight = ''; return; }
+      var top = k.getBoundingClientRect().top - l.getBoundingClientRect().top + l.scrollTop;
+      l.style.maxHeight = Math.round(top + 26) + 'px';
+    }
     function upd() { l.parentNode.classList.toggle('at-end', l.scrollTop + l.clientHeight >= l.scrollHeight - 4); }
-    l.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    l.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', function () { size(); upd(); });
+    window.addEventListener('load', function () { size(); upd(); });
+    size(); upd();
   })();
 </script>
 <!-- Calendly: one script powers the inline scheduler and the floating badge -->
