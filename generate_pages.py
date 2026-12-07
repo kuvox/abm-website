@@ -518,8 +518,10 @@ RESOURCES = [
         "date": "Sep 3, 2026",
         "feature_image": "images/vehicle-bot-demo-card-poster.jpg",
         "feature_alt": "AI sales agent for vehicle dealership websites",
-        "hero_youtube_id": "339trMJlGJo",
-        "hero_video_poster": "images/vehicle-bot-demo-card-poster.jpg",
+        "hero_video_mp4": "videos/vehicle-dealership-ai-sales-agent.mp4",
+        "hero_video_size": (720, 962),
+        "hero_video_width": 340,
+        "hero_video_poster": "images/vehicle-dealership-ai-sales-agent-video-poster.jpg",
         "hero_video_duration": "PT4M22S",
         "hero_video_name": "AI Sales Agent Demo for Vehicle Dealership Websites",
         "hero_video_description": "Austin Becker demos an AI sales agent on an RV dealership website: it answers shopper questions, compares prices, checks availability, and captures lead details in chat.",
@@ -1105,12 +1107,13 @@ def _blog_hero_media(art: dict, rel: str) -> str:
       </a>
     </div>"""
     if art.get("hero_video_mp4"):
+        # Self-hosted portrait video in the shared player (scripts/video-player.js)
         poster = art.get("hero_video_poster", art["feature_image"])
+        w, h = art.get("hero_video_size", (480, 854))
         return f"""    <div class="hero-video">
-      <video class="guide-hero-video" controls playsinline preload="metadata" poster="{rel}{poster}" aria-label="{art.get('hero_video_label', art['feature_alt'])}">
-        <source src="{rel}{art['hero_video_mp4']}" type="video/mp4">
-        <img src="{rel}{poster}" alt="{art['feature_alt']}" class="guide-hero-image">
-      </video>
+      <div class="video-player-portrait" data-video-player style="aspect-ratio: {w} / {h}; width: {art.get('hero_video_width', 300)}px;">
+        <video poster="{rel}{poster}" width="{w}" height="{h}" muted playsinline preload="none" data-src="{rel}{art['hero_video_mp4']}" aria-label="{art.get('hero_video_label', art['feature_alt'])}"></video>
+      </div>
     </div>"""
     return f"""    <div class="hero-video">
       <img src="{rel}{art['feature_image']}" alt="{art['feature_alt']}" class="guide-hero-image">
@@ -1396,6 +1399,7 @@ def render_article(art: dict, all_articles: list) -> str:
 {"<script src=\"../scripts/content-gate.js\" defer></script>" if art.get("gated") else ""}
 {"<script src=\"../scripts/hubspot-form.js\" defer></script>" if art.get("hubspot_form") else ""}
 {"<script src=\"../scripts/yt-facade.js\" defer></script>" if art.get("hero_youtube_id") else ""}
+{"<script src=\"../scripts/video-player.js\" defer></script>" if art.get("hero_video_mp4") else ""}
 </body>
 </html>
 """

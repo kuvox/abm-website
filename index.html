@@ -637,11 +637,8 @@ On average, our clients increase their total sales<br>
       </div>
     </div>
     <div>
-      <div class="video-frame">
-        <video controls preload="none" playsinline poster="images/founder-intro-poster.jpg" aria-label="Intro from our founder — Austin Becker eCommerce Marketing">
-          <source src="videos/founder-intro.mp4" type="video/mp4">
-          Your browser doesn&rsquo;t support HTML video. <a href="https://www.youtube.com/watch?v=9xu4mo0hUGY" target="_blank" rel="noopener">Watch the video on YouTube</a>.
-        </video>
+      <div class="video-frame" data-video-player>
+        <video poster="images/founder-intro-poster.jpg" width="1280" height="720" muted playsinline preload="none" data-src="videos/founder-intro.mp4" aria-label="Intro from our founder — Austin Becker eCommerce Marketing"></video>
       </div>
       <div class="video-caption-row">
         <p class="video-caption">Message from founder Austin Becker</p>
@@ -725,6 +722,7 @@ On average, our clients increase their total sales<br>
 <!-- Client-logo auto-scroll trial — remove script tag on index.html and about.html to revert -->
 <script src="scripts/client-logos-autoscroll.js" defer></script>
 
+<script src="scripts/video-player.js" defer></script>
 <script src="scripts/site-nav.js" defer></script>
 <!-- HubSpot tracking -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/14501596.js"></script>
