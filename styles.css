@@ -60,7 +60,6 @@
   --bg: #ffffff;
   --bg-alt: #ffffff;         /* alt sections — white (was cream) */
   --bg-soft: #f7f7f8;        /* neutral light grey */
-  --bg-beige: #f7f2eb;       /* light beige (the site's original cream) */
   --bg-dark: #343536;        /* dark sections / footer (live site dark) */
   --bg-black: #151619;       /* near-black band (Company Ethos) */
   --gold: #d9c684;
@@ -386,12 +385,12 @@ p { margin: 0 0 1em; font-size: 18.5px; }
   padding: 3px 0;
 }
 /* Services testimonial card — own column, left of the Services/Ad Platforms lists.
-   Light beige background. */
+   Light gray background. */
 .megamenu-cta-card {
   display: flex !important;
   flex-direction: column;
   justify-content: space-between;
-  background: var(--bg-beige);
+  background: var(--bg-soft);
   border: 1px solid rgba(38, 39, 42, 0.08);
   border-radius: var(--radius-lg);
   padding: 36px 40px;
@@ -5339,7 +5338,7 @@ body.content-unlocked .content-gate-preview--faded::after {
    Services + Ad Platforms pages (Dec 2026 layout)
    - Split hero: text left, photo/collage right (same idea as the
      paid landing pages), replaces the overlapping hero photo
-   - Channel cards, fee examples on beige, tier pills
+   - Channel cards, fee examples on light gray, tier pills
    ============================================================ */
 .page-hero-split .container.page-hero-split__grid {
   display: grid;
@@ -5438,8 +5437,8 @@ body.content-unlocked .content-gate-preview--faded::after {
   .channel-card--focus ul { columns: 1; }
 }
 
-/* Real Fee Examples: copy on top, cards below, all on light beige */
-.pricing-section { background: var(--bg-beige); }
+/* Real Fee Examples: copy on top, cards below, all on light gray */
+.pricing-section { background: var(--bg-soft); }
 .pricing-section .container { max-width: var(--max); }
 .pricing-intro { max-width: 780px; margin: 0 0 clamp(28px, 4vw, 40px); }
 .pricing-intro h2 {
