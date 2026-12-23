@@ -1,13 +1,14 @@
 """Generate JSON-LD knowledge graph snippets for abeckermarketing.com.
 
 Design notes (2026-07 schema architecture update):
+- URLs and @ids are extensionless, matching each page's canonical URL.
 - Every entity has ONE stable @id (defined in entities.json) that never varies
   by page. Pages that reference an entity also embed a *slim reference node*
   (same @id + name/url) so page-scoped parsers (Google Rich Results) resolve
   author/publisher/isPartOf without crawling other pages, while
   knowledge-graph consumers merge the nodes by @id.
 - Organization.makesOffer wraps each Service in an Offer (schema.org expects
-  Offer there), and the full Service nodes live on services.html.
+  Offer there), and the full Service nodes live on services.
 - Articles carry datePublished (when known) + dateModified; case-study
   clients are real entities with their public website URL; hub pages link
   their members via hasPart; breadcrumbs on all article-type pages.
@@ -34,8 +35,8 @@ CLIENTS = _ENTITIES.get("clients", {})
 def _service_url(svc: dict) -> str:
     fragment = svc.get("fragment")
     if fragment:
-        return f"{SITE}/services.html#{fragment}"
-    return f"{SITE}/services/{svc['slug']}.html"
+        return f"{SITE}/services#{fragment}"
+    return f"{SITE}/services/{svc['slug']}"
 
 
 def _service_id(svc: dict) -> str:
@@ -113,7 +114,7 @@ def _person_node() -> dict:
         "@type": "Person",
         "@id": PERSON_ID,
         "name": PERSON["name"],
-        "url": f"{SITE}/about.html#founder",
+        "url": f"{SITE}/about#founder",
         "image": PERSON["image"],
         "jobTitle": PERSON["jobTitle"],
         "worksFor": {"@id": ORG_ID},
@@ -133,6 +134,22 @@ def _service_node(svc: dict) -> dict:
         "areaServed": {
             "@type": "Country",
             "name": "United States",
+        },
+        **({"serviceType": svc["serviceType"]} if svc.get("serviceType") else {}),
+        **({"offers": _service_offer(svc["price"])} if svc.get("price") else {}),
+    }
+
+
+def _service_offer(price: dict) -> dict:
+    """Monthly fee range from the published fee examples on the services page."""
+    return {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": "USD",
+            "unitText": "month",
+            **price,
         },
     }
 
@@ -158,7 +175,7 @@ def _person_ref() -> dict:
         "@id": PERSON_ID,
         "name": PERSON["name"],
         "jobTitle": PERSON["jobTitle"],
-        "url": f"{SITE}/about.html#founder",
+        "url": f"{SITE}/about#founder",
     }
 
 
@@ -297,7 +314,7 @@ def homepage_schema() -> str:
 
 
 def about_schema() -> str:
-    page_url = f"{SITE}/about.html"
+    page_url = f"{SITE}/about"
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -318,7 +335,7 @@ def about_schema() -> str:
 
 def services_page_schema() -> str:
     """Full Service nodes live here — the page the offer @ids point at."""
-    page_url = f"{SITE}/services.html"
+    page_url = f"{SITE}/services"
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -327,8 +344,8 @@ def services_page_schema() -> str:
             _website_ref(),
             _webpage_node(
                 page_url=page_url,
-                name="Services — Austin Becker E-Commerce Marketing",
-                description="Ad management, account setup, product feeds, consulting, and pricing for e-commerce PPC teams.",
+                name="Google Ads Management Services + Pricing — Austin Becker E-Commerce Marketing",
+                description="Google Ads management, product data feeds and consulting for $1M to $50M e-commerce stores. See what we do on each ad channel, plus real monthly fee examples.",
                 about_id=ORG_ID,
             ),
         ],
@@ -382,11 +399,11 @@ def article_schema(
     faqs: list[tuple[str, str]] | None = None,
     date_modified: str | None = None,
 ) -> str:
-    page_url = f"{SITE}/{base_path}/{slug}.html"
+    page_url = f"{SITE}/{base_path}/{slug}"
     article_id = f"{page_url}#article"
     breadcrumb = _breadcrumb(
         page_url,
-        trail=[("Home", SITE + "/"), ("Resources", f"{SITE}/resources.html")],
+        trail=[("Home", SITE + "/"), ("Resources", f"{SITE}/resources")],
     )
     article_node: dict = {
         "@type": "Article",
@@ -462,11 +479,11 @@ def case_study_schema(
     date_modified: str | None = None,
     service_fragments: list[str] | None = None,
 ) -> str:
-    page_url = f"{SITE}/case-studies/{slug}.html"
+    page_url = f"{SITE}/case-studies/{slug}"
     article_id = f"{page_url}#article"
     breadcrumb = _breadcrumb(
         page_url,
-        trail=[("Home", SITE + "/"), ("Case Studies", f"{SITE}/case-studies.html")],
+        trail=[("Home", SITE + "/"), ("Case Studies", f"{SITE}/case-studies")],
     )
     article_node: dict = {
         "@type": "Article",
@@ -486,7 +503,7 @@ def case_study_schema(
     service_stub_nodes: list[dict] = []
     if service_fragments:
         article_node["mentions"] = [
-            {"@id": f"{SITE}/services.html#{frag}"} for frag in service_fragments
+            {"@id": f"{SITE}/services#{frag}"} for frag in service_fragments
         ]
         service_stub_nodes = _service_refs_for(service_fragments)
     graph = {
@@ -519,11 +536,11 @@ def guide_schema(
     video_url: str | None = None,
     date: str | None = None,
 ) -> str:
-    page_url = f"{SITE}/guides/{slug}.html"
+    page_url = f"{SITE}/guides/{slug}"
     article_id = f"{page_url}#article"
     breadcrumb = _breadcrumb(
         page_url,
-        trail=[("Home", SITE + "/"), ("Resources", f"{SITE}/resources.html")],
+        trail=[("Home", SITE + "/"), ("Resources", f"{SITE}/resources")],
     )
     article_node: dict = {
         "@type": "Article",
@@ -608,7 +625,7 @@ def collection_page_schema(
 
 
 def contact_page_schema() -> str:
-    page_url = f"{SITE}/contact.html"
+    page_url = f"{SITE}/contact"
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -627,9 +644,9 @@ def contact_page_schema() -> str:
 
 
 def platforms_page_schema(platforms: list[dict]) -> str:
-    """supported-ad-platforms.html — ItemList of platforms.
+    """supported-ad-platforms — ItemList of platforms.
     Each platform dict: {"name": ..., "sameAs": optional external URI}."""
-    page_url = f"{SITE}/supported-ad-platforms.html"
+    page_url = f"{SITE}/supported-ad-platforms"
     items = []
     for i, p in enumerate(platforms):
         thing: dict = {"@type": "Thing", "name": p["name"]}

@@ -7,8 +7,11 @@
   },
   "organization": {
     "name": "Austin Becker E-Commerce Marketing",
-    "alternateNames": ["ABM", "Austin Becker Marketing"],
-    "description": "U.S.-based PPC agency helping $1M to $50M annual revenue e-commerce stores grow through paid advertising on Google, Amazon, and Microsoft, with specialization in product data feed optimization for large Shopify catalogs.",
+    "alternateNames": [
+      "ABM",
+      "Austin Becker Marketing"
+    ],
+    "description": "U.S.-based Google Ads agency for established e-commerce businesses with $1M to $50M in annual revenue. Specializes in Google Shopping, product data feed optimization in Google Merchant Center, and conversion tracking for Shopify stores with large product catalogs. Also manages Microsoft, YouTube, Meta, Pinterest and ChatGPT ads.",
     "email": "austin@abeckermarketing.com",
     "address": {
       "streetAddress": "510 S Main St Room 126",
@@ -24,6 +27,10 @@
       "Google Merchant Center",
       "Google Shopping ads",
       "E-commerce conversion tracking",
+      "ChatGPT ads",
+      "Meta catalog ads",
+      "Microsoft Merchant Center",
+      "Performance Max campaigns",
       "https://en.wikipedia.org/wiki/Google_Ads",
       "https://en.wikipedia.org/wiki/Microsoft_Advertising",
       "https://en.wikipedia.org/wiki/Shopify",
@@ -54,28 +61,52 @@
       "slug": "services",
       "fragment": "ad-management-pricing",
       "name": "Ad Management",
-      "description": "Long-term paid advertising strategy and implementation across Google, Microsoft, YouTube, and other channels."
+      "description": "Ongoing paid advertising management for established e-commerce businesses: Google Shopping, Performance Max, Search and YouTube campaigns, plus Microsoft, Meta, Pinterest, ChatGPT, Reddit and retail media ads when they are likely to grow sales within ROAS targets. Includes product data preparation, conversion tracking and website conversion feedback.",
+      "serviceType": "Google Ads management",
+      "price": {
+        "minPrice": 1500,
+        "maxPrice": 8500
+      }
     },
     {
       "slug": "services",
       "fragment": "product-feeds",
       "name": "Product Feeds",
-      "description": "Product data feed creation and optimization so listings stand out across channels."
+      "description": "Product data feed creation and optimization for Google Merchant Center and Microsoft Merchant Center, managed in DataFeedWatch, with the goal of keeping at or near 100% of inventory approved and eligible to show ads.",
+      "serviceType": "Product data feed management",
+      "price": {
+        "minPrice": 450
+      }
     },
     {
       "slug": "services",
       "fragment": "consulting",
-      "name": "Consulting",
-      "description": "One-time consulting and training on conversion tracking, campaign structure, and feed optimization."
+      "name": "Consulting + Training",
+      "description": "One-time consulting and training, billed hourly, on conversion tracking, campaign structure, search auction competition and product data feed management.",
+      "serviceType": "PPC consulting"
     }
   ],
   "clients": {
-    "Murdock Industrial": { "url": "https://murdockindustrial.com/" },
-    "Hose Warehouse": { "url": "https://hosewarehouse.com/" },
-    "Iron Fence Shop": { "url": "https://www.ironfenceshop.com/" },
-    "Kingsley North": { "url": "https://kingsleynorth.com/" },
-    "Parker Baby Co.": { "url": "https://parkerbaby.com/" },
-    "TallSlim Tees": { "url": "https://tallslimtees.com/" },
-    "TrailHeads": { "url": "https://www.trailheads.com/" }
+    "Murdock Industrial": {
+      "url": "https://murdockindustrial.com/"
+    },
+    "Hose Warehouse": {
+      "url": "https://hosewarehouse.com/"
+    },
+    "Iron Fence Shop": {
+      "url": "https://www.ironfenceshop.com/"
+    },
+    "Kingsley North": {
+      "url": "https://kingsleynorth.com/"
+    },
+    "Parker Baby Co.": {
+      "url": "https://parkerbaby.com/"
+    },
+    "TallSlim Tees": {
+      "url": "https://tallslimtees.com/"
+    },
+    "TrailHeads": {
+      "url": "https://www.trailheads.com/"
+    }
   }
 }

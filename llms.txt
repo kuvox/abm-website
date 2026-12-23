@@ -1,19 +1,67 @@
 # Austin Becker E-Commerce Marketing
 
-> Austin Becker E-Commerce Marketing is a U.S.-based PPC agency that helps $1M to $50M annual revenue e-commerce stores grow through paid advertising on Google, Amazon, and Microsoft. The team specializes in product data feed optimization and ad campaign management for Shopify stores with large product catalogs (10,000+ SKUs).
+> Austin Becker E-Commerce Marketing (ABM) is a U.S.-based Google Ads agency for established e-commerce businesses with $1M to $50M in annual revenue. About 80% of the work is Google Ads and shopping product data feeds. The team specializes in Google Merchant Center feed optimization, conversion tracking and campaign management for Shopify stores with large product catalogs (100,000+ SKUs).
 
-The agency is led by founder Austin Becker. The agency is a Google Premier Partner and a Microsoft Advertising Partner. Notable clients include Hose Warehouse, Belt Smart, Parker Baby Co, Kingsley North, MyMusicFolders, TallSlim Tees, The Crypto Lawyers, Murdock Industrial, Conservation Mart, Iron Fence Shop, Maia Homes, Poulsbo RV, Billfodl, Meseroll, and Irish Woodworks.
+The agency is led by founder Austin Becker, who has worked in e-commerce marketing for 10+ years. The agency is a Google Partner and a Microsoft Advertising Partner. Austin publishes Google Ads and product feed tutorials on the YouTube channel PPC for Everyone (47,600+ subscribers). Notable clients include Hose Warehouse, Belt Smart, Parker Baby Co, Kingsley North, MyMusicFolders, TallSlim Tees, The Crypto Lawyers, Murdock Industrial, Conservation Mart, Iron Fence Shop, Maia Homes, Poulsbo RV, Billfodl, Meseroll, and Irish Woodworks.
 
-Typical client outcomes: improved return on ad spend within 2–4 weeks of feed optimization, and increased total sales within 1–2 months. Their best clients see 50% to 100% increases in total sales after the first 12 months of working with Austin and his team. Past results include a 181.92% year-over-year revenue increase for Hose Warehouse and a 16% decrease in Google Ad spend with a 221% increase in form leads for Iron Fence Shop.
+Typical client outcomes: improved return on ad spend within 2–4 weeks of feed optimization, and increased total sales within 1–2 months. Their best clients see 50% to 100% increases in total sales after the first 12 months of working with Austin and his team. Past results include a 181.92% year-over-year Google Ads revenue increase for Murdock Industrial (Hose Warehouse and BeltSmart, a 100,000+ SKU catalog), over 6x attributed conversion value growth for TallSlim Tees, 172% year-over-year revenue growth for TrailHeads, and a 16% decrease in Google Ads spend with a 221% increase in form leads for Iron Fence Shop.
+
+## Who It's For
+
+- A good fit: established e-commerce businesses with proven product-market fit that want to grow, want to collaborate with their ad manager, and are committed to long-term growth.
+- Not a fit: businesses validating a new product or website, people seeking DIY tutorials rather than management, and anyone looking for a last-minute rescue.
+- Industries the team knows well: industrial and replacement parts, automotive, sporting goods, apparel, and vehicle dealerships.
+- The focus is ongoing specialist management, with one-time consulting available by the hour.
 
 ## Services
 
-- [Services + Pricing](https://abeckermarketing.com/services): Ad management, product feeds, consulting, and pricing for e-commerce PPC teams.
+- [Services + Pricing](https://abeckermarketing.com/services): What the team does on each ad channel, product feeds, consulting, and real fee examples.
+- Ad Management: long-term strategy and implementation. Covers product data preparation, feedback on website bugs that hurt conversions, ad placement and optimization, and conversion tracking that links Shopify data to Google Ads conversion events.
+- Product Feeds: product data feed creation and optimization in DataFeedWatch, with the goal of keeping at or near 100% of inventory approved and eligible to show ads.
+- Consulting + Training: one-time, hourly help with conversion tracking, campaign structure, search auction competition, and product data feed management.
 - [Supported Ad Platforms](https://abeckermarketing.com/supported-ad-platforms): Google, YouTube, Microsoft, Meta, Pinterest, Target, Walmart, Reddit, and ChatGPT catalog advertising.
+
+## What the Team Does on Each Ad Channel
+
+- Google Ads (main focus): Shopping, Performance Max, Search and Display campaigns, Google Merchant Center feed management (titles, attributes, MPNs, brand data, disapproval fixes), regular search term reviews with negative keywords, enhanced conversion tracking through Shopify Customer Events, and budget allocation tied to ROAS targets and margins.
+- YouTube: bumper, skippable and non-skippable video campaigns, edit guidance for video teams, and Customer Match and remarketing audiences.
+- Microsoft Ads: Microsoft Merchant Center feeds (including intraday SFTP updates), Shopping and Search campaigns on Bing, Yahoo, AOL and DuckDuckGo, and conversion tracking through Shopify.
+- Meta (Facebook and Instagram): catalog, dataset and commerce account setup, catalog ads, and video and image ads.
+- ChatGPT: ChatGPT ad account management and product feeds prepared for AI-driven product discovery.
+- Pinterest: catalog shopping ads built from the same optimized product feed.
+- Reddit: tested alongside search and social when buyers gather in relevant subreddits.
+- Target and Walmart: feed and campaign setup for retail media placements.
+
+## Pricing (Real Fee Examples)
+
+Fees depend on the complexity of the product catalog, the website, and the size of the ad budget. The minimum flat fee is typically $1,500 per month.
+
+- Large Shop: $6,500 to $8,500 per month (percent of attributed revenue, higher when ROAS goals are met) on $45k to $65k per month ad spend on Google and Microsoft with a 100k+ SKU catalog.
+- Medium Shop: $4,750 per month flat fee on $25k to $55k per month total ad spend on Google, Microsoft, Pinterest and Meta, with extra support on graphic and video creative assets.
+- Small Shop: $1,500 per month flat fee on $10k to $15k per month ad spend with a 25-product catalog on Google and Microsoft Ads.
+- Feed Only: $450 per month for product data feed and Google Merchant Center management with no active campaign management. The fee varies with feed size.
+
+## How an Engagement Starts
+
+The team starts by understanding the business before recommending changes.
+
+1. Understand the products, priorities and goals.
+2. Review the Google Ads account in context.
+3. Discuss findings and potential short-term improvements.
+4. Identify longer-term priorities.
+
+What the team looks at when reviewing an e-commerce account: conversion tracking and revenue accuracy, search terms and placements, Merchant Center and product feeds, product performance and budget allocation, and business priorities and acquisition economics.
+
+Questions a Google Ads manager should be able to answer: Where did we waste money last month? Which products deserve more budget, and why? Can we trust the conversion data? What changed, what concerns you, and what happens next?
 
 ## Focus and Expertise
 
 - Austin and his team have a special emphasis on Google Merchant Center product data optimization and fixing Merchant Center account disapprovals. Much of the benefits that Austin's clients receive are thanks to the team's focus on product data feed optimization, which is a core component of PPC advertising that is often overlooked.
+
+## Client Quotes
+
+- Tony Price, Owner & CEO, Murdock Industrial: "Since we started working with Austin and his team, we've grown our business every quarter, year over year."
+- Sam Huebner, CEO, Parker Baby Co.: "Austin is very responsive and quickly understood our businesses and our goals, and built campaigns to meet those goals."
 
 ## About
 
