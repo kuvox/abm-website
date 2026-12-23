@@ -345,7 +345,7 @@ def services_page_schema() -> str:
             _webpage_node(
                 page_url=page_url,
                 name="Google Ads Management Services + Pricing — Austin Becker E-Commerce Marketing",
-                description="Google Ads management, product data feeds and consulting for $1M to $50M e-commerce stores. See what we do on each ad channel, plus real monthly fee examples.",
+                description="Google Ads management, product data feeds and consulting for $1M to $50M e-commerce stores. See how we work, plus real monthly fee examples.",
                 about_id=ORG_ID,
             ),
         ],

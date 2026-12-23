@@ -451,7 +451,7 @@ def render_case_study(cs: dict) -> str:
 <meta property="article:modified_time" content="{_TODAY}">
 <meta name="twitter:card" content="summary_large_image">
 {case_study_schema(slug=cs['slug'], title=cs['title'], description=cs['meta_description'], client=cs['client'], image_path=cs['hero_image'], date_modified=_TODAY, service_fragments=_CS_SERVICES.get(cs['slug']))}
-<link rel="stylesheet" href="../styles.css?v=20261222">
+<link rel="stylesheet" href="../styles.css?v=20261223">
 {ga4_tag(rel)}</head>
 <body>
 
@@ -1309,7 +1309,7 @@ def render_gated_guide(guide: dict) -> str:
 <meta property="og:image" content="https://abeckermarketing.com/{guide['feature_image']}">
 <meta name="twitter:card" content="summary_large_image">
 {schema}
-<link rel="stylesheet" href="../styles.css?v=20261222">
+<link rel="stylesheet" href="../styles.css?v=20261223">
 {ga4_tag(rel)}</head>
 <body>
 
@@ -1369,7 +1369,7 @@ def render_article(art: dict, all_articles: list) -> str:
 <meta property="og:image" content="https://abeckermarketing.com/{art['feature_image']}">
 <meta name="twitter:card" content="summary_large_image">
 {_article_schema_html(art)}
-<link rel="stylesheet" href="../styles.css?v=20261222">
+<link rel="stylesheet" href="../styles.css?v=20261223">
 {ga4_tag(rel)}</head>
 <body>
 

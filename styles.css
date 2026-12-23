@@ -5432,7 +5432,7 @@ body.content-unlocked .content-gate-preview--faded::after {
 .channel-card li + li { margin-top: 8px; }
 .channel-card--focus ul { columns: 2; column-gap: 40px; }
 .channel-card--focus li { break-inside: avoid; }
-.channel-grid-more { margin: -28px 0 clamp(40px, 6vw, 64px); }
+.channel-grid-more { margin: 0 0 clamp(32px, 5vw, 48px); }
 @media (max-width: 900px) {
   .channel-grid { grid-template-columns: 1fr; }
   .channel-card--focus ul { columns: 1; }
@@ -5482,3 +5482,15 @@ body.content-unlocked .content-gate-preview--faded::after {
 @media (max-width: 600px) { .pricing-grid { grid-template-columns: 1fr; } }
 .svc-intro .services-platform-logos__partners { margin-bottom: 0; justify-content: center; }
 @media (max-width: 900px) { .svc-intro .services-platform-logos__partners { justify-content: flex-start; } }
+.channel-grid:last-child { margin-bottom: 0; }
+.channel-card:last-child:nth-child(even) { grid-column: 1 / -1; }
+.service-card h2 .service-card__badge {
+  margin-left: 10px;
+  padding: 5px 14px;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  position: relative;
+  top: -2px;
+  white-space: nowrap;
+}

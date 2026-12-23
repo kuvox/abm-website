@@ -15,11 +15,11 @@ Typical client outcomes: improved return on ad spend within 2–4 weeks of feed 
 
 ## Services
 
-- [Services + Pricing](https://abeckermarketing.com/services): What the team does on each ad channel, product feeds, consulting, and real fee examples.
+- [Services + Pricing](https://abeckermarketing.com/services): Ad management, product feeds, consulting, and real fee examples.
 - Ad Management: long-term strategy and implementation. Covers product data preparation, feedback on website bugs that hurt conversions, ad placement and optimization, and conversion tracking that links Shopify data to Google Ads conversion events.
 - Product Feeds: product data feed creation and optimization in DataFeedWatch, with the goal of keeping at or near 100% of inventory approved and eligible to show ads.
 - Consulting + Training: one-time, hourly help with conversion tracking, campaign structure, search auction competition, and product data feed management.
-- [Supported Ad Platforms](https://abeckermarketing.com/supported-ad-platforms): Google, YouTube, Microsoft, Meta, Pinterest, Target, Walmart, Reddit, and ChatGPT catalog advertising.
+- [Supported Ad Platforms](https://abeckermarketing.com/supported-ad-platforms): What the team does on each ad channel: Google, YouTube, Microsoft, Meta, Pinterest, Target, Walmart, Reddit, and ChatGPT catalog advertising.
 
 ## What the Team Does on Each Ad Channel
 

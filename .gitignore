@@ -18,3 +18,6 @@ _comparisons_*/
 
 # Local staging for files to remove (never commit)
 _to_delete/
+
+# Saved page copy for later use (local only, never deployed)
+_saved-copy/
