@@ -6,5 +6,26 @@
 /service-agreement.html /privacy-policy 301
 /service-agreement /privacy-policy 301
 
+# Old-site and mistyped URLs seen as 404s in GA4 (Dec 2026)
+/google-display-network /supported-ad-platforms 301
+/microsoft-ads /supported-ad-platforms 301
+/google-search-ads /supported-ad-platforms 301
+/youtube-ads /supported-ad-platforms 301
+/amazon-ads /supported-ad-platforms 301
+/google-shopping-ads /supported-ad-platforms 301
+/product-feeds /services#product-feeds 301
+/how-much-to-budget /resources/how-much-to-budget 301
+/how-to-optimize-google-shopping-ads-results /resources/how-to-optimize-google-shopping-ads-results 301
+/support-articles /resources 301
+/access-guides /resources 301
+/get-free-guides-here /resources 301
+/free-resources-from-youtube /resources 301
+/resouces /resources 301
+/about-us /about 301
+/our-team /about 301
+/team /about 301
+/contact-us /contact 301
+/sitemap_index.xml /sitemap.xml 301
+
 # Force www -> apex (host canonicalization)
 https://www.abeckermarketing.com/* https://abeckermarketing.com/:splat 301!
