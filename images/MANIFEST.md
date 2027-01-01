@@ -35,7 +35,6 @@ Pulled from your live WordPress site (`abeckermarketing.com/wp-content/uploads/.
 |------|--------|
 | `Austin-Becker-1.jpg` | Austin (founder) — about page |
 | `austin-becker-portrait-3.jpg` | Austin headshot — circular variant |
-| `Veronica-Garcia.jpg` | Team |
 | `Kodi-Ekenta-scaled.jpg` | Team |
 
 ### Blog post / resource hero images

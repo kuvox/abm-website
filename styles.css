@@ -3144,7 +3144,8 @@ hr.rule { border: 0; height: 1px; background: var(--line); margin: 48px 0; }
 /* ---------- Team member card ---------- */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  justify-content: center;
   gap: 32px;
   margin-bottom: 2.5rem;
 }
